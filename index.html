@@ -1,5 +1,20 @@
-<html>
-    <body>
-        <script type="text/javascript" src="out/main.js"></script>
-    </body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A–Z Talking Board</title>
+    <link rel="stylesheet" href="board.css">
+    <script type="module" src="board.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>A–Z Talking Board</h1>
+      <p class="setup" id="demo-notice" hidden>Demo mode: buttons play test tones, not voice recordings.</p>
+      <p class="setup">Press a letter on the board, type A–Z, or tap a picture.</p>
+      <p id="status" class="setup" role="status"></p>
+      <div id="board" aria-label="Alphabet"></div>
+      <noscript>Enable JavaScript to use the talking board.</noscript>
+    </main>
+  </body>
 </html>

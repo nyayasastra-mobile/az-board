@@ -1,0 +1,16 @@
+{
+  "name": "az-talking-board",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.mjs",
+    "demo": "node server.mjs --demo",
+    "check": "tsc --noEmit --strict --allowJs --checkJs --target es2022 board.js && node --check server.mjs && node --check demo-tone.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "typescript": "^5.9.3"
+  }
+}
