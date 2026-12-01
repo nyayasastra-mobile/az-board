@@ -1,5 +1,5 @@
 // @ts-check
-export {};
+import { notice, playbackError } from '/mode.js';
 
 const pictures = [
   'Apple', 'Ball', 'Cat', 'Dog', 'Egg', 'Fish', 'Grapes', 'Hat', 'Ice cream',
@@ -9,10 +9,10 @@ const pictures = [
 
 const board = document.getElementById('board');
 const status = document.getElementById('status');
-const demoNotice = document.getElementById('demo-notice');
-if (!board || !status || !demoNotice) throw new Error('The board markup is missing.');
-const demo = location.pathname === '/demo';
-demoNotice.hidden = !demo;
+const modeNotice = document.getElementById('mode-notice');
+if (!board || !status || !modeNotice) throw new Error('The board markup is missing.');
+modeNotice.textContent = notice;
+modeNotice.hidden = !notice;
 
 const svgNs = 'http://www.w3.org/2000/svg';
 /** @type {Map<string, HTMLButtonElement>} */
@@ -79,9 +79,7 @@ function play(letter, button, status) {
   const failed = () => {
     if (active?.audio !== audio) return;
     stop();
-    status.textContent = demo
-      ? `Could not play the test tone for ${letter}. Check that the demo server is running and try again.`
-      : `Could not play ${letter}. Check audio/${filename} and press ${letter} again.`;
+    status.textContent = playbackError(letter, filename);
   };
   const timer = window.setTimeout(failed, startupLimitMs);
   active = { audio, button, timer };

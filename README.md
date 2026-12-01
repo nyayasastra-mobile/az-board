@@ -31,7 +31,7 @@ instead of tones.
 2. Export each clip as **WAV, 16-bit PCM**. If your recorder exports M4A or MP3,
    convert it locally with an app such as [Audacity](https://www.audacityteam.org/);
    changing the filename extension does not convert it.
-3. Create an `audio` folder beside `index.html`. Copy the recordings there as
+3. Create an `audio` folder at the project root (beside `package.json`). Copy the recordings there as
    lowercase `a.wav`, `b.wav`, through `z.wav`. That folder is Git-ignored: keep a
    private backup and do not commit, upload, or publicly host the recordings.
 
@@ -59,6 +59,12 @@ choose **Print** in the browser. Stop the local server with **Ctrl+C**.
 
 ## Develop
 
+- [`demo/`](demo/) serves test tones and never reads the recordings.
+- [`hardware/`](hardware/) serves your local WAV files. The USB encoder sends
+  ordinary keyboard events; no custom driver or firmware runs in this project.
+- [`shared/`](shared/) contains the illustrated board, keyboard input,
+  playback, and loopback HTTP server used by both modes.
+
 ```text
 npm ci
 npm run check
@@ -67,6 +73,6 @@ npm test
 ```
 
 To use an installed Edge browser, set `AZ_BOARD_BROWSER_CHANNEL=msedge` before
-running `npm test` and skip the Chromium download. Stop any running demo before
-the tests; Playwright starts its own. The original ClojureScript starter is retained for reference and is
-not used by the board.
+running `npm test` and skip the Chromium download. Playwright starts its own
+demo server. If a demo is already running on port 4179, set
+`AZ_BOARD_DEMO_PORT` to a free port before running the tests.

@@ -63,10 +63,11 @@ test('missing, corrupt and stalled clips report an error and do not prevent reco
   await expect(status).toBeEmpty();
 });
 
-test('the local server does not expose repository files or directory listings', async ({ request }) => {
-  for (const path of ['/README.md', '/package.json', '/audio/', '/audio/aa.wav']) {
+test('the local server does not expose repository files or directory listings', async ({ request, baseURL }) => {
+  for (const path of ['/README.md', '/package.json', '/audio/', '/audio/aa.wav', '/hardware/mode.js']) {
     expect((await request.get(path)).status()).toBe(404);
   }
   expect((await request.post('/demo')).status()).toBe(405);
-  expect((await request.get('/demo', { headers: { Host: 'external.example:4179' } })).status()).toBe(403);
+  const unexpectedHost = `external.example:${new URL(baseURL).port}`;
+  expect((await request.get('/demo', { headers: { Host: unexpectedHost } })).status()).toBe(403);
 });

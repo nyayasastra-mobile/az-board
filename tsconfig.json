@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "target": "ES2022",
+    "paths": { "/mode.js": ["./hardware/mode.js"] }
+  },
+  "include": ["shared/board.js", "hardware/mode.js", "demo/mode.js"]
+}

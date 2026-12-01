@@ -4,9 +4,9 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
-    "start": "node server.mjs",
-    "demo": "node server.mjs --demo",
-    "check": "tsc --noEmit --strict --allowJs --checkJs --target es2022 board.js && node --check server.mjs && node --check demo-tone.mjs",
+    "start": "node hardware/server.mjs",
+    "demo": "node demo/server.mjs",
+    "check": "tsc && node --check shared/server.mjs && node --check hardware/server.mjs && node --check demo/server.mjs && node --check demo/tone.mjs",
     "test": "playwright test"
   },
   "devDependencies": {
