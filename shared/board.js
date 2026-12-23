@@ -2,9 +2,9 @@
 import { notice, playbackError } from '/mode.js';
 
 const pictures = [
-  'Apple', 'Ball', 'Cat', 'Dog', 'Egg', 'Fish', 'Grapes', 'Hat', 'Ice cream',
-  'Jar', 'Kite', 'Leaf', 'Moon', 'Nest', 'Orange', 'Pear', 'Queen', 'Rainbow',
-  'Sun', 'Tree', 'Umbrella', 'Van', 'Whale', 'Xylophone', 'Yoyo', 'Zebra',
+  'Apple', 'Ball', 'Cat', 'Dog', 'Egg', 'Fish', 'Grapes', 'Hat', 'Iguana',
+  'Jar', 'Kite', 'Leaf', 'Moon', 'Nest', 'Orange', 'Pear', 'Quilt', 'Rabbit',
+  'Sun', 'Tree', 'Umbrella', 'Van', 'Whale', 'Xylophone', 'Yak', 'Zebra',
 ];
 
 const board = document.getElementById('board');

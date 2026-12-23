@@ -1,6 +1,6 @@
 # A–Z Talking Board
 
-Press a physical button, tap a picture, or type a letter to play your recording
+Press a physical button, tap a picture, or type a letter to play the audio clip
 for it. There are 26 illustrated tiles, from A for Apple to Z for Zebra. Pressing
 another letter replaces the current clip; holding a physical button does not
 repeat it. The page also prints matching picture labels.
@@ -21,10 +21,16 @@ highlights its tile. Hold a letter to check that it doesn't replay; press
 another to interrupt it. Start at low volume and stop the server with **Ctrl+C**.
 
 The demo needs no USB board, microphone, recordings, or npm install. It doesn't
-read or write your recordings. Use the normal launch below to hear your voice
-instead of tones.
+read or write your recordings. Use the normal launch below to hear spoken
+letters instead of tones.
 
-## Set up your voice
+## Set up spoken audio
+
+You don't need to record all 26 letters. See the [voice options guide](docs/voice-options.md)
+for a free local voice, a local clone of your own voice, and a paid cloud option.
+All three generate clips once; the board plays those files offline.
+
+To record your own clips instead:
 
 1. Make 26 short recordings on your phone or computer. Say just the letter
    (e.g. "A") or the letter and word (e.g. "A is for Apple"), whichever you prefer.
