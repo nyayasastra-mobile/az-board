@@ -2,6 +2,12 @@ import { expect, test } from '@playwright/test';
 
 test('all 26 letters have matching artwork and play distinct tones from the demo server', async ({ page }) => {
   const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const updatedTiles = new Map([
+    ['I', 'Iguana'],
+    ['Q', 'Quilt'],
+    ['R', 'Rabbit'],
+    ['Y', 'Yak'],
+  ]);
   const artwork = page.waitForResponse('**/pictures.svg');
   await page.goto('/demo');
   await expect(page.getByText('Demo mode:', { exact: false })).toBeVisible();
@@ -15,6 +21,11 @@ test('all 26 letters have matching artwork and play distinct tones from the demo
   const clips = new Set();
   for (const letter of letters) {
     const tile = page.getByRole('button', { name: new RegExp(`^${letter} for `) });
+    const word = updatedTiles.get(letter);
+    if (word) {
+      await expect(tile).toHaveAccessibleName(`${letter} for ${word}`);
+      await expect(tile.getByText(word, { exact: true })).toBeVisible();
+    }
     await expect(tile.locator('use')).toHaveAttribute('href', `pictures.svg#${letter}`);
     const loading = page.waitForResponse(`**/audio/${letter.toLowerCase()}.wav`);
     if (letter === 'Z') await tile.click();
